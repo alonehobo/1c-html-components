@@ -88,7 +88,7 @@
 .tx-taxi .tf-disabled .tf-input[type=password] { -webkit-text-fill-color: var(--tx-fg); }
 .tx-form .tf-input::placeholder { -webkit-text-fill-color: var(--tf-place); }
 .tf-disabled .tf-label { color: #999; } .tf-disabled .tf-label .tx-link { color: var(--tf-off-link); pointer-events: none; }
-.tx-taxi .tf-empty::after { content: ''; position: absolute; left: 3px; right: 3px; bottom: 2px; border-bottom: 1px dotted var(--tx-fg); pointer-events: none; }
+.tx-taxi .tf-empty::after { content: ''; position: absolute; left: 3px; right: 3px; bottom: 2px; border-bottom: 1px dotted #f00; pointer-events: none; }
 .tx-taxi .tf-disabled .tf-empty::after { display: none; }
 .tf-area { height: auto; }
 .tf-area .tf-input { resize: none; padding: 3px; line-height: 16px; }
