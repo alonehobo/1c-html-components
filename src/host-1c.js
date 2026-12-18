@@ -1,8 +1,8 @@
 /* The page inside an HTML document field.
  *
- * 1C -> page: the options are JSON in <script id="taxi-options">: items make a
- * form (TaxiForm), columns and rows a tree alone (TaxiTree). Later calls go
- * through Документ.defaultView.Taxi: setRows, setChildren, update, select for a
+ * 1C -> page: the options are JSON in <script id="ui-options">: items make a
+ * form (HtmlForm), columns and rows a tree alone (HtmlTree). Later calls go
+ * through Документ.defaultView.HtmlUI: setRows, setChildren, update, select for a
  * tree; set(name, json), get(name) and table(name).setRows... for a form. Rows,
  * cells and options are JSON strings.
  * page -> 1C: every event is a click on a hidden button of its own, which
@@ -12,7 +12,7 @@
 (function () {
 'use strict';
 var KEEP = 100;
-var outbox = document.getElementById('taxi-outbox');
+var outbox = document.getElementById('ui-outbox');
 
 function send(event) {
     var button = document.createElement('button');
@@ -24,7 +24,7 @@ function send(event) {
     button.click();
 }
 
-var options = JSON.parse(document.getElementById('taxi-options').textContent);
+var options = JSON.parse(document.getElementById('ui-options').textContent);
 options.onEvent = send;
 function remote(tree) {
     return {
@@ -37,14 +37,14 @@ function remote(tree) {
     };
 }
 
-var host = document.getElementById('taxi-host');
+var host = document.getElementById('ui-host');
 if (options.items) {
-    var form = window.TaxiForm.create(host, options);
-    window.Taxi = {
+    var form = window.HtmlForm.create(host, options);
+    window.HtmlUI = {
         form: form,
         set: function (name, json) { form.set(name, JSON.parse(json)); },
         get: function (name) { return form.get(name); },
         table: function (name) { return remote(form.table(name)); }
     };
-} else window.Taxi = remote(window.TaxiTree.create(host, options));
+} else window.HtmlUI = remote(window.HtmlTree.create(host, options));
 })();

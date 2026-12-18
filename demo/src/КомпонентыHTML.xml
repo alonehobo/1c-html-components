@@ -6,21 +6,21 @@
 				<xr:ClassId>c3831ec8-d8d5-4f93-8a22-f9bfae07327f</xr:ClassId>
 				<xr:ObjectId>a5e98da6-6c83-4797-983c-1987ba22ec6b</xr:ObjectId>
 			</xr:ContainedObject>
-			<xr:GeneratedType name="ExternalDataProcessorObject.ДеревоТакси" category="Object">
+			<xr:GeneratedType name="ExternalDataProcessorObject.КомпонентыHTML" category="Object">
 				<xr:TypeId>5e39e5e0-b331-4f2f-adbc-03b5eb5bb261</xr:TypeId>
 				<xr:ValueId>1b611f2e-823d-4056-9413-8a306a130ae5</xr:ValueId>
 			</xr:GeneratedType>
 		</InternalInfo>
 		<Properties>
-			<Name>ДеревоТакси</Name>
+			<Name>КомпонентыHTML</Name>
 			<Synonym>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Дерево Такси в поле HTML</v8:content>
+					<v8:content>Компоненты HTML</v8:content>
 				</v8:item>
 			</Synonym>
 			<Comment/>
-			<DefaultForm>ExternalDataProcessor.ДеревоТакси.Form.Форма</DefaultForm>
+			<DefaultForm>ExternalDataProcessor.КомпонентыHTML.Form.Форма</DefaultForm>
 			<AuxiliaryForm/>
 		</Properties>
 		<ChildObjects>

@@ -720,7 +720,7 @@
 	<Attributes>
 		<Attribute name="Объект" id="1">
 			<Type>
-				<v8:Type>cfg:ExternalDataProcessorObject.ДеревоТакси</v8:Type>
+				<v8:Type>cfg:ExternalDataProcessorObject.КомпонентыHTML</v8:Type>
 			</Type>
 			<MainAttribute>true</MainAttribute>
 		</Attribute>

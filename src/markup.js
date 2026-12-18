@@ -98,5 +98,5 @@ function append(parent, runs) {
     });
 }
 
-root.TaxiMarkup = { parse: parse, parseHtml: parseHtml, escape: escape, append: append };
+root.HtmlMarkup = { parse: parse, parseHtml: parseHtml, escape: escape, append: append };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

@@ -1,8 +1,8 @@
 /* Sizes and colours are measured on screenshots of a form table showing a value
  * tree next to this one: Taxi on 8.3.27, the 8.5 interface on 8.5.4, 100 % scale. */
 html, body { margin: 0; height: 100%; overflow: hidden; }
-#taxi-host { height: 100%; }
-#taxi-outbox { display: none; }
+#ui-host { height: 100%; }
+#ui-outbox { display: none; }
 
 .tx-tree, .tx-form {
     --tx-row: 29px; --tx-head: 31px; --tx-font: 13px/1.2 Arial, "Liberation Sans", sans-serif; --tx-head-font: var(--tx-font);
@@ -36,7 +36,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; }
     --tx-current: #404040; --tx-cell: #999; --tx-link: #3395ff; --tx-mark: #f2f2f2; --tx-box: #999; --tx-check: #5aa6f9; --tx-tick: #37dc60; --tx-now: #ffe433;
 }
 /* In a page of its own the frame is drawn by the HTML document field. */
-#taxi-host > .tx-tree { border: 0; border-radius: 0; }
+#ui-host > .tx-tree { border: 0; border-radius: 0; }
 
 .tx-scroll { position: relative; height: 100%; overflow: auto; outline: none; }
 .tx-scroll::-webkit-scrollbar, .tx-form::-webkit-scrollbar { width: 12px; height: 12px; }

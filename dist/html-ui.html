@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><title>Такси</title>
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>HtmlUI</title>
 <style>
 /* Sizes and colours are measured on screenshots of a form table showing a value
  * tree next to this one: Taxi on 8.3.27, the 8.5 interface on 8.5.4, 100 % scale. */
 html, body { margin: 0; height: 100%; overflow: hidden; }
-#taxi-host { height: 100%; }
-#taxi-outbox { display: none; }
+#ui-host { height: 100%; }
+#ui-outbox { display: none; }
 
 .tx-tree, .tx-form {
     --tx-row: 29px; --tx-head: 31px; --tx-font: 13px/1.2 Arial, "Liberation Sans", sans-serif; --tx-head-font: var(--tx-font);
@@ -39,7 +39,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; }
     --tx-current: #404040; --tx-cell: #999; --tx-link: #3395ff; --tx-mark: #f2f2f2; --tx-box: #999; --tx-check: #5aa6f9; --tx-tick: #37dc60; --tx-now: #ffe433;
 }
 /* In a page of its own the frame is drawn by the HTML document field. */
-#taxi-host > .tx-tree { border: 0; border-radius: 0; }
+#ui-host > .tx-tree { border: 0; border-radius: 0; }
 
 .tx-scroll { position: relative; height: 100%; overflow: auto; outline: none; }
 .tx-scroll::-webkit-scrollbar, .tx-form::-webkit-scrollbar { width: 12px; height: 12px; }
@@ -645,8 +645,8 @@ input.tf-check:disabled, .tf-box .tf-input:disabled, .tx-taxi .tf-flag input:dis
 .tx-form.tx-v85 .tf-hyper { padding-top: 2px; padding-bottom: 2px; margin-top: -2px; margin-bottom: -2px; }
 .tx-v85 .tf-percent.tf-over { color: var(--tx-bg); }
 </style></head>
-<body><div id="taxi-host"></div><div id="taxi-outbox"></div>
-<script id="taxi-options" type="application/json">%TAXI_OPTIONS%</script>
+<body><div id="ui-host"></div><div id="ui-outbox"></div>
+<script id="ui-options" type="application/json">%UI_OPTIONS%</script>
 <script>
 /* Formatted text of a cell, as a list of runs: {text, bold, italic, underline,
  * color, link}. Two sources: the short markup (parse) and the HTML that
@@ -748,14 +748,14 @@ function append(parent, runs) {
     });
 }
 
-root.TaxiMarkup = { parse: parse, parseHtml: parseHtml, escape: escape, append: append };
+root.HtmlMarkup = { parse: parse, parseHtml: parseHtml, escape: escape, append: append };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 </script>
 <script>
 /* A tree with columns in the look of a 1C form table. Only rows in sight are
  * in the page.
  *
- *   var tree = TaxiTree.create(element, {
+ *   var tree = HtmlTree.create(element, {
  *       columns: [{name, title, width?, type?, align?, digits?}],   // type: text (default), markup, html, number, check
  *       rows: [{id, cells: {name: value}, children?: [...], hasChildren?, expanded?}],
  *       theme?: 'taxi' | 'v85', dark?, label?, flat?,        // dark: true, false or 'auto'; flat: a table, no room for branches
@@ -1046,7 +1046,7 @@ P.row = function (index) {
 P.runs = function (node, column) {
     var value = node.cells[column.name];
     return node.runs[column.name] || (node.runs[column.name] = column.type === 'html'
-        ? root.TaxiMarkup.parseHtml(value) : root.TaxiMarkup.parse(value));
+        ? root.HtmlMarkup.parseHtml(value) : root.HtmlMarkup.parse(value));
 };
 
 P.fill = function (cell, node, column) {
@@ -1062,7 +1062,7 @@ P.fill = function (cell, node, column) {
     }
     var text = el('span', 'tx-text');
     if (column.type === 'markup' || column.type === 'html') {
-        root.TaxiMarkup.append(text, this.runs(node, column));
+        root.HtmlMarkup.append(text, this.runs(node, column));
     } else if (column.type === 'number' && typeof value === 'number') text.textContent = value.toLocaleString('ru-RU', column.digits);
     else text.textContent = value == null ? '' : String(value);
     text.title = text.textContent;
@@ -1217,13 +1217,13 @@ P.destroy = function () {
     this.root.parentNode.removeChild(this.root);
 };
 
-root.TaxiTree = { create: function (host, options) { return new Tree(host, options); } };
+root.HtmlTree = { create: function (host, options) { return new Tree(host, options); } };
 })(window);
 </script>
 <script>
 /* Elements of a 1C form: fields, buttons, flags, groups, pages, a table, a calendar.
  *
- *   var form = TaxiForm.create(element, {items: [{type, name, title, ...}], theme?, dark?, onEvent(event)});
+ *   var form = HtmlForm.create(element, {items: [{type, name, title, ...}], theme?, dark?, onEvent(event)});
  *
  * Types and their own options:
  *   input, password, text {value, hint, buttons: [list|choice|clear|open], choices, rows}
@@ -1234,7 +1234,7 @@ root.TaxiTree = { create: function (host, options) { return new Tree(host, optio
  *   button {default, icon, iconOnly, link}   menu {items}   buttons, bar, row {items}
  *   group {look: none|weak|normal|strong, collapsible, collapsed, items}
  *   pages {value, pages: [{name, title, items}]}
- *   table - options of TaxiTree and height in rows
+ *   table - options of HtmlTree and height in rows
  * Any of them takes disabled, hidden, width; fields also readOnly and required.
  * choices: ['value', ...] or [['value', 'presentation'], ...].
  *
@@ -1907,7 +1907,7 @@ var MAKE = {
 
     label: function (form, item, id) {
         var text = el('span', 'tf-label');
-        root.TaxiMarkup.append(text, root.TaxiMarkup.parse(item.value));
+        root.HtmlMarkup.append(text, root.HtmlMarkup.parse(item.value));
         Array.prototype.forEach.call(text.querySelectorAll('.tx-link'), function (link) {
             link.tabIndex = 0;
             link.addEventListener('click', function () { form.fire('link', item, undefined, link.dataset.ref); });
@@ -2082,7 +2082,7 @@ var MAKE = {
         settings.flat = item.flat == null ? !(item.rows || []).some(function (r) { return r.hasChildren || (r.children && r.children.length); }) : item.flat;
         settings.onEvent = function (event) { event.name = item.name || ''; form.emit(event); };
         node.style.setProperty('--tf-rows', item.height || 5);
-        node.tree = root.TaxiTree.create(node, settings);
+        node.tree = root.HtmlTree.create(node, settings);
         return node;
     }
 };
@@ -2100,7 +2100,7 @@ P.destroy = function () {
     this.root.parentNode.removeChild(this.root);
 };
 
-root.TaxiForm = {
+root.HtmlForm = {
     create: function (host, options) { return new Form(host, options); },
     readDate: readDate, readNumber: readNumber, showDate: showDate
 };
@@ -2109,9 +2109,9 @@ root.TaxiForm = {
 <script>
 /* The page inside an HTML document field.
  *
- * 1C -> page: the options are JSON in <script id="taxi-options">: items make a
- * form (TaxiForm), columns and rows a tree alone (TaxiTree). Later calls go
- * through Документ.defaultView.Taxi: setRows, setChildren, update, select for a
+ * 1C -> page: the options are JSON in <script id="ui-options">: items make a
+ * form (HtmlForm), columns and rows a tree alone (HtmlTree). Later calls go
+ * through Документ.defaultView.HtmlUI: setRows, setChildren, update, select for a
  * tree; set(name, json), get(name) and table(name).setRows... for a form. Rows,
  * cells and options are JSON strings.
  * page -> 1C: every event is a click on a hidden button of its own, which
@@ -2121,7 +2121,7 @@ root.TaxiForm = {
 (function () {
 'use strict';
 var KEEP = 100;
-var outbox = document.getElementById('taxi-outbox');
+var outbox = document.getElementById('ui-outbox');
 
 function send(event) {
     var button = document.createElement('button');
@@ -2133,7 +2133,7 @@ function send(event) {
     button.click();
 }
 
-var options = JSON.parse(document.getElementById('taxi-options').textContent);
+var options = JSON.parse(document.getElementById('ui-options').textContent);
 options.onEvent = send;
 function remote(tree) {
     return {
@@ -2146,16 +2146,16 @@ function remote(tree) {
     };
 }
 
-var host = document.getElementById('taxi-host');
+var host = document.getElementById('ui-host');
 if (options.items) {
-    var form = window.TaxiForm.create(host, options);
-    window.Taxi = {
+    var form = window.HtmlForm.create(host, options);
+    window.HtmlUI = {
         form: form,
         set: function (name, json) { form.set(name, JSON.parse(json)); },
         get: function (name) { return form.get(name); },
         table: function (name) { return remote(form.table(name)); }
     };
-} else window.Taxi = remote(window.TaxiTree.create(host, options));
+} else window.HtmlUI = remote(window.HtmlTree.create(host, options));
 })();
 </script>
 </body></html>

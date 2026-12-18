@@ -1,6 +1,6 @@
 /* Elements of a 1C form: fields, buttons, flags, groups, pages, a table, a calendar.
  *
- *   var form = TaxiForm.create(element, {items: [{type, name, title, ...}], theme?, dark?, onEvent(event)});
+ *   var form = HtmlForm.create(element, {items: [{type, name, title, ...}], theme?, dark?, onEvent(event)});
  *
  * Types and their own options:
  *   input, password, text {value, hint, buttons: [list|choice|clear|open], choices, rows}
@@ -11,7 +11,7 @@
  *   button {default, icon, iconOnly, link}   menu {items}   buttons, bar, row {items}
  *   group {look: none|weak|normal|strong, collapsible, collapsed, items}
  *   pages {value, pages: [{name, title, items}]}
- *   table - options of TaxiTree and height in rows
+ *   table - options of HtmlTree and height in rows
  * Any of them takes disabled, hidden, width; fields also readOnly and required.
  * choices: ['value', ...] or [['value', 'presentation'], ...].
  *
@@ -684,7 +684,7 @@ var MAKE = {
 
     label: function (form, item, id) {
         var text = el('span', 'tf-label');
-        root.TaxiMarkup.append(text, root.TaxiMarkup.parse(item.value));
+        root.HtmlMarkup.append(text, root.HtmlMarkup.parse(item.value));
         Array.prototype.forEach.call(text.querySelectorAll('.tx-link'), function (link) {
             link.tabIndex = 0;
             link.addEventListener('click', function () { form.fire('link', item, undefined, link.dataset.ref); });
@@ -859,7 +859,7 @@ var MAKE = {
         settings.flat = item.flat == null ? !(item.rows || []).some(function (r) { return r.hasChildren || (r.children && r.children.length); }) : item.flat;
         settings.onEvent = function (event) { event.name = item.name || ''; form.emit(event); };
         node.style.setProperty('--tf-rows', item.height || 5);
-        node.tree = root.TaxiTree.create(node, settings);
+        node.tree = root.HtmlTree.create(node, settings);
         return node;
     }
 };
@@ -877,7 +877,7 @@ P.destroy = function () {
     this.root.parentNode.removeChild(this.root);
 };
 
-root.TaxiForm = {
+root.HtmlForm = {
     create: function (host, options) { return new Form(host, options); },
     readDate: readDate, readNumber: readNumber, showDate: showDate
 };

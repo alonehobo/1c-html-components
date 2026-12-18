@@ -1,7 +1,7 @@
 /* A tree with columns in the look of a 1C form table. Only rows in sight are
  * in the page.
  *
- *   var tree = TaxiTree.create(element, {
+ *   var tree = HtmlTree.create(element, {
  *       columns: [{name, title, width?, type?, align?, digits?}],   // type: text (default), markup, html, number, check
  *       rows: [{id, cells: {name: value}, children?: [...], hasChildren?, expanded?}],
  *       theme?: 'taxi' | 'v85', dark?, label?, flat?,        // dark: true, false or 'auto'; flat: a table, no room for branches
@@ -292,7 +292,7 @@ P.row = function (index) {
 P.runs = function (node, column) {
     var value = node.cells[column.name];
     return node.runs[column.name] || (node.runs[column.name] = column.type === 'html'
-        ? root.TaxiMarkup.parseHtml(value) : root.TaxiMarkup.parse(value));
+        ? root.HtmlMarkup.parseHtml(value) : root.HtmlMarkup.parse(value));
 };
 
 P.fill = function (cell, node, column) {
@@ -308,7 +308,7 @@ P.fill = function (cell, node, column) {
     }
     var text = el('span', 'tx-text');
     if (column.type === 'markup' || column.type === 'html') {
-        root.TaxiMarkup.append(text, this.runs(node, column));
+        root.HtmlMarkup.append(text, this.runs(node, column));
     } else if (column.type === 'number' && typeof value === 'number') text.textContent = value.toLocaleString('ru-RU', column.digits);
     else text.textContent = value == null ? '' : String(value);
     text.title = text.textContent;
@@ -463,5 +463,5 @@ P.destroy = function () {
     this.root.parentNode.removeChild(this.root);
 };
 
-root.TaxiTree = { create: function (host, options) { return new Tree(host, options); } };
+root.HtmlTree = { create: function (host, options) { return new Tree(host, options); } };
 })(window);

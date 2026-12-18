@@ -1,5 +1,5 @@
 {
-  "name": "1c-taxi-components",
+  "name": "1c-html-components",
   "version": "0.1.0",
   "private": true,
   "description": "Web components in the Taxi and 8.5 look for an HTML document field of 1C: form items, tables and a tree with formatted strings in cells",

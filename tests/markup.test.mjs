@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../src/markup.js';
 
-const { parse, escape } = globalThis.TaxiMarkup;
+const { parse, escape } = globalThis.HtmlMarkup;
 const text = (runs) => runs.map((run) => run.text).join('');
 
 test('styles nest and close by name or by </>', () => {

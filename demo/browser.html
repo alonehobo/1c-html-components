@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- The components without 1C: open in a browser from this folder. ?theme=v85&dark=1&rows=50000 -->
-<html lang="ru"><head><meta charset="utf-8"><title>taxi-tree</title><link rel="stylesheet" href="../src/taxi.css"></head>
-<body><div id="taxi-host"></div>
+<html lang="ru"><head><meta charset="utf-8"><title>html-tree</title><link rel="stylesheet" href="../src/tree.css"></head>
+<body><div id="ui-host"></div>
 <script src="../src/markup.js"></script><script src="../src/tree.js"></script>
 <script>
 var q = new URLSearchParams(location.search), count = Number(q.get('rows')) || 0, log = [];
@@ -10,11 +10,11 @@ var rows = [
         { id: 'p1', cells: { name: 'Принтер', state: '<color good>Оплачен</>, <link order-15>заказ № 15</>', sum: 42000, on: true } },
         { id: 'p2', cells: { name: 'Сканер', state: '<color bad><b>Просрочен</></> на 3 дня, <link order-16>заказ № 16</>', sum: 37500.5, on: false } },
         { id: 'g2', cells: { name: 'Расходники', state: '<i>нет движений</>' }, children: [
-            { id: 'p3', cells: { name: 'Картридж <b>', state: TaxiMarkup.escape('<b>не разметка</b>'), on: true } }] }] },
+            { id: 'p3', cells: { name: 'Картридж <b>', state: HtmlMarkup.escape('<b>не разметка</b>'), on: true } }] }] },
     { id: 'lazy', hasChildren: true, cells: { name: 'Подгружается' } }];
 for (var i = 0; i < count; i++) rows.push({ id: 'r' + i, cells: { name: 'Строка ' + i, state: 'Итог <b>' + i + '</>', sum: i, on: i % 2 === 0 } });
 var t0 = performance.now();
-var tree = TaxiTree.create(document.getElementById('taxi-host'), {
+var tree = HtmlTree.create(document.getElementById('ui-host'), {
     theme: q.get('theme') || 'taxi', dark: !!q.get('dark'), rows: rows,
     columns: [{ name: 'name', title: 'Номенклатура', width: 240 }, { name: 'on', title: 'Выбор', type: 'check', width: 70 },
         { name: 'state', title: 'Состояние', type: 'markup', width: 300 }, { name: 'sum', title: 'Сумма', type: 'number', digits: 2, width: 120 }],
