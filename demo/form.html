@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- Elements of form.json without 1C: serve the package folder over HTTP. ?part=Поля&theme=v85&dark=1 -->
+<html lang="ru"><head><meta charset="utf-8"><title>taxi-form</title><link rel="stylesheet" href="../src/taxi.css"><link rel="stylesheet" href="../src/form.css"></head>
+<body><div id="taxi-host"></div>
+<script src="../src/markup.js"></script><script src="../src/tree.js"></script><script src="../src/form.js"></script>
+<script>
+var q = new URLSearchParams(location.search), log = [], form;
+fetch('form.json').then(function (r) { return r.json(); }).then(function (parts) {
+    form = TaxiForm.create(document.getElementById('taxi-host'), {
+        theme: q.get('theme') || 'taxi', dark: !!q.get('dark'), items: parts[q.get('part') || 'Поля'], onEvent: function (e) { log.push(e); }
+    });
+});
+</script></body></html>

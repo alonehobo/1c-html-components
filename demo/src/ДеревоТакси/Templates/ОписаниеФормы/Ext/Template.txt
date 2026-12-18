@@ -1,0 +1,70 @@
+﻿{
+  "Поля": [
+    {"type": "group", "title": "Компоненты HTML", "look": "weak", "items": [
+      {"type": "input", "name": "Строка", "title": "Строка", "value": "Иванов Иван"},
+      {"type": "input", "name": "Выбор", "title": "С кнопками", "value": "Основной склад", "buttons": ["list", "choice", "clear", "open"], "choices": ["Основной склад", "Розничный склад"]},
+      {"type": "select", "name": "Список", "title": "Список", "value": "Розн", "choices": [["Опт", "Оптовая"], ["Розн", "Розничная"], ["Зак", "Закупочная"]]},
+      {"type": "number", "name": "Число", "title": "Число", "value": 1500, "digits": 2, "buttons": ["spin"]},
+      {"type": "date", "name": "Дата", "title": "Дата", "value": "2026-12-18"},
+      {"type": "input", "name": "Обязательное", "title": "Обязательное", "value": "", "required": true},
+      {"type": "input", "name": "Подсказка", "title": "С подсказкой", "value": "", "hint": "Введите название"},
+      {"type": "password", "name": "Пароль", "title": "Пароль", "value": "12345678"},
+      {"type": "input", "name": "Просмотр", "title": "Только просмотр", "value": "Нельзя изменить", "readOnly": true},
+      {"type": "input", "name": "Недоступное", "title": "Недоступное", "value": "Недоступно", "disabled": true},
+      {"type": "text", "name": "Текст", "title": "Многострочное", "value": "Первая строка\nВторая строка", "rows": 3},
+      {"type": "label", "name": "Надпись", "title": "Поле надписи", "value": "Текст надписи"},
+      {"type": "label", "name": "Ссылка", "title": "Гиперссылка", "value": "<link order-15>Открыть заказ</>"}
+    ]}
+  ],
+  "Кнопки": [
+    {"type": "group", "title": "Компоненты HTML", "look": "weak", "items": [
+      {"type": "row", "items": [
+        {"type": "button", "name": "Основная", "title": "Записать и закрыть", "default": true},
+        {"type": "button", "name": "Обычная", "title": "Записать"},
+        {"type": "button", "name": "Запрещенная", "title": "Записать", "disabled": true}]},
+      {"type": "row", "items": [
+        {"type": "button", "name": "СКартинкой", "title": "Изменить", "icon": "edit"},
+        {"type": "button", "name": "Картинка", "title": "Обновить", "icon": "refresh", "iconOnly": true},
+        {"type": "button", "name": "Гиперссылка", "title": "Настроить", "link": true}]},
+      {"type": "bar", "items": [
+        {"type": "button", "name": "ПанельОсновная", "title": "Записать и закрыть", "default": true},
+        {"type": "buttons", "items": [
+          {"type": "button", "name": "ПанельИзменить", "title": "Изменить", "icon": "edit", "iconOnly": true},
+          {"type": "button", "name": "ПанельОбновить", "title": "Обновить", "icon": "refresh", "iconOnly": true}]},
+        {"type": "menu", "name": "ПанельПодменю", "title": "Печать", "items": [
+          {"name": "ПодменюОбычная", "title": "Записать"}, {"name": "ПодменюИзменить", "title": "Изменить", "icon": "edit"}]}]},
+      {"type": "check", "name": "Флажок", "title": "Флажок", "value": true},
+      {"type": "check", "name": "ФлажокНет", "title": "Флажок снят", "value": false},
+      {"type": "check", "name": "ФлажокЗапрещен", "title": "Флажок", "value": true, "disabled": true},
+      {"type": "switch", "name": "Переключатель", "title": "Выключатель", "value": true},
+      {"type": "radio", "name": "Вариант", "title": "Вариант", "value": "Да", "choices": [["Да", "Первый"], ["Нет", "Второй"]]},
+      {"type": "tumbler", "name": "Тумблер", "title": "Тумблер", "value": "Неделя", "choices": ["День", "Неделя", "Месяц"]},
+      {"type": "progress", "name": "Процент", "title": "Выполнено", "value": 40},
+      {"type": "slider", "name": "Ползунок", "title": "Ползунок", "value": 30}
+    ]}
+  ],
+  "Группы": [
+    {"type": "group", "title": "Компоненты HTML", "look": "weak", "items": [
+      {"type": "label", "value": "Обычная надпись"},
+      {"type": "label", "name": "ДекорацияСсылка", "value": "<link info>Надпись-гиперссылка</>"},
+      {"type": "group", "title": "Слабое выделение", "look": "weak", "items": [{"type": "label", "value": "Содержимое группы"}]},
+      {"type": "group", "title": "Обычное выделение", "look": "normal", "items": [{"type": "label", "value": "Содержимое группы"}]},
+      {"type": "group", "title": "Сильное выделение", "look": "strong", "items": [{"type": "label", "value": "Содержимое группы"}]},
+      {"type": "group", "name": "Сворачиваемая", "title": "Сворачиваемая", "collapsible": true, "items": [{"type": "label", "value": "Содержимое группы"}]},
+      {"type": "pages", "name": "Закладки", "title": "Закладки", "pages": [
+        {"name": "Главное", "title": "Главное", "items": [{"type": "label", "value": "Первая страница"}]},
+        {"name": "Дополнительно", "title": "Дополнительно", "items": [{"type": "label", "value": "Вторая страница"}]}]}
+    ]}
+  ],
+  "Списки": [
+    {"type": "group", "title": "Компоненты HTML", "look": "weak", "items": [
+      {"type": "table", "name": "Таблица", "title": "Таблица", "height": 5, "marks": "v85",
+        "columns": [{"name": "Товар", "title": "Товар", "width": 220}, {"name": "Есть", "title": "Есть", "type": "check", "width": 56}, {"name": "Сумма", "title": "Сумма", "type": "number", "digits": 2, "width": 120}],
+        "rows": [
+          {"id": "1", "cells": {"Товар": "Стол", "Есть": true, "Сумма": 15000}},
+          {"id": "2", "cells": {"Товар": "Стул", "Есть": false, "Сумма": 4500}},
+          {"id": "3", "cells": {"Товар": "Шкаф", "Есть": true, "Сумма": 32000.5}}]},
+      {"type": "calendar", "name": "Календарь", "title": "Календарь", "value": "2026-12-18", "months": 2}
+    ]}
+  ]
+}

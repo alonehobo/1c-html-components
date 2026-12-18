@@ -1,0 +1,4 @@
+* text=auto eol=lf
+demo/src/** text eol=crlf
+*.epf binary
+*.png binary

@@ -1,0 +1,338 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>true</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаКоманды" id="1">
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКомандыРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<RadioButtonField name="Оформление" id="3">
+					<DataPath>Оформление</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<RadioButtonType>Tumbler</RadioButtonType>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Такси</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">taxi</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>8.5</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">v85</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>8.5 тёмная</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">dark</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="ОформлениеКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ОформлениеРасширеннаяПодсказка" id="5"/>
+					<Events>
+						<Event name="OnChange">ОформлениеПриИзменении</Event>
+					</Events>
+				</RadioButtonField>
+				<Button name="ИзменитьСтроку" id="6">
+					<CommandName>Form.Command.ИзменитьСтроку</CommandName>
+					<ExtendedTooltip name="ИзменитьСтрокуРасширеннаяПодсказка" id="7"/>
+				</Button>
+				<Button name="МногоСтрок" id="8">
+					<CommandName>Form.Command.МногоСтрок</CommandName>
+					<ExtendedTooltip name="МногоСтрокРасширеннаяПодсказка" id="9"/>
+				</Button>
+				<Button name="ВсеЭлементы" id="46">
+					<CommandName>Form.Command.ВсеЭлементы</CommandName>
+					<ExtendedTooltip name="ВсеЭлементыРасширеннаяПодсказка" id="47"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаДеревья" id="10">
+			<Group>Vertical</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаДеревьяРасширеннаяПодсказка" id="11"/>
+			<ChildItems>
+				<HTMLDocumentField name="СтраницаHTML" id="12">
+					<DataPath>СтраницаHTML</DataPath>
+					<TitleLocation>Top</TitleLocation>
+					<Width>90</Width>
+					<ContextMenu name="СтраницаHTMLКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="СтраницаHTMLРасширеннаяПодсказка" id="14"/>
+					<Events>
+						<Event name="OnClick">СтраницаHTMLПриНажатии</Event>
+					</Events>
+				</HTMLDocumentField>
+				<Table name="ОбычноеДерево" id="15">
+					<Representation>Tree</Representation>
+					<TitleLocation>Top</TitleLocation>
+					<CommandBarLocation>None</CommandBarLocation>
+					<HeightInTableRows>8</HeightInTableRows>
+					<InitialTreeView>ExpandAllLevels</InitialTreeView>
+					<DataPath>ОбычноеДерево</DataPath>
+					<ContextMenu name="ОбычноеДеревоКонтекстноеМеню" id="16"/>
+					<AutoCommandBar name="ОбычноеДеревоКоманднаяПанель" id="17"/>
+					<ExtendedTooltip name="ОбычноеДеревоРасширеннаяПодсказка" id="18"/>
+					<SearchStringAddition name="ОбычноеДеревоСтрокаПоиска" id="19">
+						<AdditionSource>
+							<Item>ОбычноеДерево</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ОбычноеДеревоСтрокаПоискаКонтекстноеМеню" id="20"/>
+						<ExtendedTooltip name="ОбычноеДеревоСтрокаПоискаРасширеннаяПодсказка" id="21"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ОбычноеДеревоСостояниеПросмотра" id="22">
+						<AdditionSource>
+							<Item>ОбычноеДерево</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ОбычноеДеревоСостояниеПросмотраКонтекстноеМеню" id="23"/>
+						<ExtendedTooltip name="ОбычноеДеревоСостояниеПросмотраРасширеннаяПодсказка" id="24"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ОбычноеДеревоУправлениеПоиском" id="25">
+						<AdditionSource>
+							<Item>ОбычноеДерево</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ОбычноеДеревоУправлениеПоискомКонтекстноеМеню" id="26"/>
+						<ExtendedTooltip name="ОбычноеДеревоУправлениеПоискомРасширеннаяПодсказка" id="27"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<InputField name="ОбычноеДеревоНаименование" id="28">
+							<DataPath>ОбычноеДерево.Наименование</DataPath>
+							<ContextMenu name="ОбычноеДеревоНаименованиеКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="ОбычноеДеревоНаименованиеРасширеннаяПодсказка" id="30"/>
+						</InputField>
+						<CheckBoxField name="ОбычноеДеревоВыбор" id="31">
+							<DataPath>ОбычноеДерево.Выбор</DataPath>
+							<ContextMenu name="ОбычноеДеревоВыборКонтекстноеМеню" id="32"/>
+							<ExtendedTooltip name="ОбычноеДеревоВыборРасширеннаяПодсказка" id="33"/>
+						</CheckBoxField>
+						<InputField name="ОбычноеДеревоСостояние" id="34">
+							<DataPath>ОбычноеДерево.Состояние</DataPath>
+							<ContextMenu name="ОбычноеДеревоСостояниеКонтекстноеМеню" id="35"/>
+							<ExtendedTooltip name="ОбычноеДеревоСостояниеРасширеннаяПодсказка" id="36"/>
+						</InputField>
+						<InputField name="ОбычноеДеревоПримечание" id="43">
+							<DataPath>ОбычноеДерево.Примечание</DataPath>
+							<ContextMenu name="ОбычноеДеревоПримечаниеКонтекстноеМеню" id="44"/>
+							<ExtendedTooltip name="ОбычноеДеревоПримечаниеРасширеннаяПодсказка" id="45"/>
+						</InputField>
+						<InputField name="ОбычноеДеревоСумма" id="37">
+							<DataPath>ОбычноеДерево.Сумма</DataPath>
+							<ContextMenu name="ОбычноеДеревоСуммаКонтекстноеМеню" id="38"/>
+							<ExtendedTooltip name="ОбычноеДеревоСуммаРасширеннаяПодсказка" id="39"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Журнал" id="40">
+			<DataPath>Журнал</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<TitleLocation>Top</TitleLocation>
+			<Height>3</Height>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="ЖурналКонтекстноеМеню" id="41"/>
+			<ExtendedTooltip name="ЖурналРасширеннаяПодсказка" id="42"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:ExternalDataProcessorObject.ДеревоТакси</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="СтраницаHTML" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дерево в поле HTML</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Журнал" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>События</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Оформление" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Оформление</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>10</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ОбычноеДерево" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обычное дерево 1С</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTree</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Наименование" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>100</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Выбор" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выбор</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Состояние" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Состояние</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Сумма" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Примечание" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ФорматированнаяСтрока</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ИзменитьСтроку" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменить строку</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ИзменитьСтроку</Action>
+		</Command>
+		<Command name="МногоСтрок" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>50 000 строк</v8:content>
+				</v8:item>
+			</Title>
+			<Action>МногоСтрок</Action>
+		</Command>
+		<Command name="ВсеЭлементы" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Все элементы</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ВсеЭлементы</Action>
+		</Command>
+	</Commands>
+</Form>

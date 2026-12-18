@@ -1,0 +1,164 @@
+/* Sizes and colours are measured on screenshots of a form table showing a value
+ * tree next to this one: Taxi on 8.3.27, the 8.5 interface on 8.5.4, 100 % scale. */
+html, body { margin: 0; height: 100%; overflow: hidden; }
+#taxi-host { height: 100%; }
+#taxi-outbox { display: none; }
+
+.tx-tree, .tx-form {
+    --tx-row: 29px; --tx-head: 31px; --tx-font: 13px/1.2 Arial, "Liberation Sans", sans-serif; --tx-head-font: var(--tx-font);
+    --tx-pad: 8px; --tx-indent: 19px; --tx-twisty: 21px;
+    --tx-bg: #fff; --tx-fg: #333; --tx-line: #e6e6e6; --tx-border: #a0a0a0; --tx-radius: 0;
+    --tx-head-bg: #f2f2f2; --tx-head-fg: #4d4d4d; --tx-head-line: #ccc; --tx-current: #fef2c7; --tx-cell: #fde68f;
+    --tx-link: #1c55ae; --tx-mark: #7f7d77; --tx-box: #a0a0a0; --tx-check: #009646;
+    --tx-good: #00702f; --tx-bad: #b3261e; --tx-muted: #666; --tx-frame: #facc1f; --tx-off: #d1d1d1; --tx-off-line: #e8e8e8;
+}
+.tx-tree {
+    height: 100%; box-sizing: border-box; border: 1px solid var(--tx-border); border-radius: var(--tx-radius);
+    overflow: hidden; font: var(--tx-font); color: var(--tx-fg); background: var(--tx-bg);
+}
+.tx-v85 {
+    --tx-row: 40px; --tx-head: 42px; --tx-font: 15px/1.2 Roboto, Arial, sans-serif; --tx-head-font: 500 15px/1.2 "Roboto Medium", Roboto, Arial, sans-serif;
+    --tx-indent: 20px; --tx-twisty: 44px; --tx-pad: 10px;
+    --tx-g10: #f2f2f2; --tx-g30: #c7c7c7; --tx-g40: #b0b0b0; --tx-g60: #828282; --tx-g70: #6e6e6e; --tx-g90: #404040; --tx-strong: #186dc9; --tx-deep: #0c519c; --tx-over: #0063cf;
+    --tx-fg: #4d4d54; --tx-line: transparent; --tx-border: #d9d9d9; --tx-radius: 8px;
+    --tx-head-bg: #fff; --tx-head-fg: #1c1c1f; --tx-head-line: transparent; --tx-current: #f2f2f2; --tx-cell: #999;
+    --tx-link: #007aff; --tx-mark: #404040; --tx-box: #999; --tx-check: #278bf9; --tx-tick: #0cdc40; --tx-now: #fd0;
+}
+.tx-dark {
+    --tx-bg: #1f2023; --tx-fg: #e6e6e8; --tx-line: #34353a; --tx-border: #4a4b51; --tx-head-line: #4a4b51;
+    --tx-head-bg: #2a2b2f; --tx-head-fg: #b9bac0; --tx-current: #3d3a26; --tx-cell: #5c5426;
+    --tx-link: #8ab4f8; --tx-mark: #a9aab0; --tx-box: #8c8d94; --tx-check: #5dbb84;
+    --tx-good: #6fcf97; --tx-bad: #ff8a80; --tx-muted: #a9aab0; --tx-off: #5c5d63; --tx-off-line: #34353a;
+}
+.tx-v85.tx-dark {
+    --tx-bg: #1a1a1a; --tx-fg: #b8b8bf; --tx-line: transparent; --tx-border: #575757; --tx-head-line: transparent; --tx-head-bg: var(--tx-bg); --tx-head-fg: #ededf2;
+    --tx-g10: #404040; --tx-g30: #6e6e6e; --tx-g40: #828282; --tx-g60: #b0b0b0; --tx-g70: #c7c7c7; --tx-g90: #f2f2f2; --tx-strong: #7db9fa; --tx-deep: #9fccfc; --tx-over: #5eacff;
+    --tx-current: #404040; --tx-cell: #999; --tx-link: #3395ff; --tx-mark: #f2f2f2; --tx-box: #999; --tx-check: #5aa6f9; --tx-tick: #37dc60; --tx-now: #ffe433;
+}
+/* In a page of its own the frame is drawn by the HTML document field. */
+#taxi-host > .tx-tree { border: 0; border-radius: 0; }
+
+.tx-scroll { position: relative; height: 100%; overflow: auto; outline: none; }
+.tx-scroll::-webkit-scrollbar, .tx-form::-webkit-scrollbar { width: 12px; height: 12px; }
+.tx-scroll::-webkit-scrollbar-thumb, .tx-form::-webkit-scrollbar-thumb { background: var(--tx-box) padding-box; border: 2px solid transparent; border-radius: 6px; }
+.tx-scroll::-webkit-scrollbar-corner { background: transparent; }
+.tx-head, .tx-row { display: grid; grid-template-columns: var(--tx-cols); }
+.tx-head { position: -webkit-sticky; position: sticky; top: 0; z-index: 1; background: var(--tx-head-bg); color: var(--tx-head-fg); font: var(--tx-head-font); }
+.tx-canvas { position: relative; }
+.tx-row { position: absolute; left: 0; right: 0; height: var(--tx-row); box-sizing: border-box; border-bottom: 1px solid var(--tx-line); }
+.tx-th, .tx-td {
+    display: flex; align-items: center; min-width: 0; box-sizing: border-box; padding: 0 var(--tx-pad);
+    position: relative; cursor: default; user-select: none; -webkit-user-select: none;
+}
+.tx-th {
+    height: var(--tx-head); border: solid var(--tx-head-line); border-width: 0 1px 1px 0;
+    box-shadow: inset 0 0 0 1px var(--tx-bg);
+}
+.tx-taxi .tx-th { padding-bottom: 2px; }
+.tx-td { height: 100%; border-right: 1px solid transparent; }
+.tx-th:last-child, .tx-td:last-child { border-right: 0; }
+.tx-right { justify-content: flex-end; }
+.tx-center { justify-content: center; }
+.tx-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+.tx-td .tx-text { line-height: 26px; padding: 0 2px; margin: 0 -2px; }
+.tx-grip { position: absolute; top: 0; right: 0; width: 6px; height: 100%; cursor: col-resize; }
+.tx-link { color: var(--tx-link); cursor: pointer; text-decoration: underline; }
+.tx-v85 .tx-link { text-decoration: none; }
+.tx-link:hover { text-decoration: underline; }
+
+/* The current row and, in it, the current cell. */
+.tx-taxi .tx-current .tx-td {
+    background: var(--tx-current) padding-box;
+    box-shadow: inset 0 1px var(--tx-bg), inset 0 -1px var(--tx-bg);
+}
+.tx-taxi .tx-current .tx-cell { background-color: var(--tx-cell); }
+.tx-taxi .tx-scroll:focus .tx-cell::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 1px; bottom: 1px; border: 2px solid var(--tx-frame); pointer-events: none;
+}
+.tx-v85 .tx-current { background: var(--tx-current); border-radius: 8px; }
+.tx-v85 .tx-current::before {
+    content: ''; position: absolute; left: 0; top: 10px; width: 3px; height: 20px; border-radius: 0 2px 2px 0; background: var(--tx-now);
+}
+.tx-v85 .tx-current { border-color: transparent; } .tx-v85 .tx-current::after { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--tx-bg); }
+.tx-v85 .tx-scroll:focus .tx-cell { position: relative; z-index: 0; }
+.tx-v85 .tx-scroll:focus .tx-cell::after {
+    content: ''; position: absolute; z-index: -1; left: 4px; right: 4px; top: 4px; bottom: 3px; box-sizing: border-box;
+    border: 1px solid var(--tx-cell); border-radius: 8px; background: var(--tx-bg);
+}
+
+.tx-v85 .tx-row:hover { background: var(--tx-g10); border-radius: 8px; border-color: transparent; }
+.tx-v85 .tx-td:hover { z-index: 0; }
+.tx-v85 .tx-td:not(.tx-cell):hover::after, .tx-v85 .tx-scroll:not(:focus) .tx-td:hover::after {
+    content: ''; position: absolute; z-index: -1; left: 4px; right: 4px; top: 4px; bottom: 3px; box-sizing: border-box;
+    border: 1px solid var(--tx-g30); border-radius: 8px; pointer-events: none;
+}
+.tx-v85 .tx-link:hover { color: var(--tx-over); text-decoration: none; }
+
+/* The column of marks: a box at the left of every row and in the head. */
+.tx-marks { --tx-mark-col: 40px; } .tx-taxi.tx-marks { --tx-mark-col: 29px; }
+.tx-marks .tx-head, .tx-marks .tx-row { box-sizing: border-box; padding-left: var(--tx-mark-col); }
+.tx-v85.tx-marks .tx-td:first-child, .tx-v85.tx-marks .tx-th:first-child { padding-left: 14px !important; }
+.tx-mk { position: absolute; left: 0; top: 0; width: var(--tx-mark-col); height: 100%; display: flex; align-items: center; justify-content: center; cursor: default; }
+.tx-v85 .tx-mk { box-sizing: border-box; padding-left: 8px; }
+.tx-box { position: relative; box-sizing: border-box; width: 15px; height: 15px; border: 1px solid var(--tx-box); border-radius: 2px; background: var(--tx-bg); }
+.tx-v85 .tx-box { width: 20px; height: 20px; border-width: 2px; border-radius: 5px; background: none; }
+.tx-on, .tx-some { border-color: var(--tx-check); }
+.tx-on::after {
+    content: ''; position: absolute; left: 50%; top: 45%; width: 30%; height: 56%; box-sizing: border-box; border: solid var(--tx-check);
+    border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg);
+}
+.tx-some::after { content: ''; position: absolute; left: 3px; right: 3px; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--tx-check); }
+.tx-v85 .tx-marked { background: var(--tx-current); border-radius: 8px; border-color: transparent; } .tx-taxi .tx-marked .tx-td { background: var(--tx-current) padding-box; }
+.tx-box:hover { border-color: #555; } .tx-v85 .tx-box:hover { border-color: var(--tx-g90); } .tx-v85 .tx-on:hover, .tx-v85 .tx-some:hover { border-color: var(--tx-strong); }
+
+.tx-flat .tx-twisty { display: none; }
+/* Branches: Taxi draws + and - in a circle, 8.5 a chevron. */
+.tx-twisty { flex: 0 0 var(--tx-twisty); height: 100%; display: flex; align-items: center; box-sizing: border-box; }
+.tx-taxi .tx-twisty { padding: 0 0 2px 3px; }
+.tx-v85 .tx-twisty { padding-left: 8px; }
+.tx-open, .tx-shut { cursor: pointer; }
+.tx-taxi .tx-open::before, .tx-taxi .tx-shut::before {
+    content: ''; width: 9px; height: 9px; box-sizing: border-box; border: 1px solid var(--tx-box); border-radius: 50%;
+    background: linear-gradient(var(--tx-mark), var(--tx-mark)) center / 5px 1px no-repeat var(--tx-bg);
+}
+.tx-taxi .tx-shut::before {
+    background: linear-gradient(var(--tx-mark), var(--tx-mark)) center / 5px 1px no-repeat,
+        linear-gradient(var(--tx-mark), var(--tx-mark)) center / 1px 5px no-repeat var(--tx-bg);
+}
+.tx-v85 .tx-open::before, .tx-v85 .tx-shut::before {
+    content: ''; width: 7px; height: 7px; margin-left: 2px; border: solid var(--tx-mark); border-width: 0 1.5px 1.5px 0;
+    box-sizing: border-box; transform: translateX(-1px) rotate(-45deg);
+}
+.tx-v85 .tx-open::before { transform: translateY(-2px) rotate(45deg); }
+.tx-tree .tx-loading::before {
+    content: ''; width: 9px; height: 9px; box-sizing: border-box; border: 1.5px solid var(--tx-mark);
+    border-right-color: transparent; border-radius: 50%; animation: tx-spin .8s linear infinite;
+}
+@keyframes tx-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .tx-tree .tx-loading::before { animation: none; } }
+
+/* A flag: a box in Taxi, a switch in 8.5. */
+.tx-check { position: relative; flex: none; box-sizing: border-box; }
+.tx-taxi .tx-check { width: 15px; height: 15px; margin: 0 0 2px 1px; border: 1px solid var(--tx-box); border-radius: 2px; background: var(--tx-bg); }
+.tx-taxi .tx-checked::before {
+    content: ''; position: absolute; left: -1px; top: -3px; width: 17px; height: 15px; background: var(--tx-check);
+    -webkit-clip-path: polygon(2.7px 8px, 4.7px 6.8px, 7.5px 9.9px, 14.2px 1.2px, 16px 1.4px, 15.8px 3.1px, 8.1px 13px, 7px 13.1px);
+    clip-path: polygon(2.7px 8px, 4.7px 6.8px, 7.5px 9.9px, 14.2px 1.2px, 16px 1.4px, 15.8px 3.1px, 8.1px 13px, 7px 13.1px);
+}
+.tx-v85 .tx-check { width: 34px; height: 20px; border: 2px solid var(--tx-box); border-radius: 10px; }
+.tx-v85 .tx-check::after {
+    content: ''; position: absolute; left: 3px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--tx-box);
+}
+.tx-v85 .tx-checked { border-color: var(--tx-check); }
+.tx-v85 .tx-checked::after { left: 17px; background: var(--tx-check); }
+
+/* Without access: the text stays, a flag is a pale tick without its box. */
+.tx-off { pointer-events: none; }
+.tx-taxi.tx-off { border-color: var(--tx-off-line); }
+.tx-taxi.tx-off .tx-check, .tx-taxi.tx-view .tx-check { border-color: transparent; background: none; }
+.tx-taxi.tx-off .tx-checked::before { background: var(--tx-off); }
+.tx-v85.tx-off .tx-check, .tx-v85.tx-view .tx-check { border-color: transparent; } .tx-v85.tx-off .tx-check::after, .tx-v85.tx-view .tx-check::after { content: none; }
+.tx-v85.tx-off .tx-checked::after, .tx-v85.tx-view .tx-checked::after {
+    content: ''; left: 7px; top: .1px; width: 6.7px; height: 12.6px; box-sizing: border-box; background: none; border-radius: 0;
+    border: solid var(--tx-tick); border-width: 0 2.7px 2.7px 0; transform: rotate(45deg);
+}
