@@ -1,12 +1,26 @@
 {
   "name": "1c-html-components",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Web components in the Taxi and 8.5 look for an HTML document field of 1C: form items, tables and a tree with formatted strings in cells",
   "license": "MIT",
   "type": "module",
+  "main": "./dist/esm/index.js",
+  "exports": {
+    ".": "./dist/esm/index.js",
+    "./markup": "./dist/esm/markup.js",
+    "./tree": "./dist/esm/tree.js",
+    "./form": "./dist/esm/form.js",
+    "./tree.css": "./dist/esm/tree.css",
+    "./form.css": "./dist/esm/form.css",
+    "./html-ui.html": "./dist/html-ui.html"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "pretest": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs"
   }
 }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- The ES modules in a page of one's own, after `npm run build`. Needs an HTTP server: modules do not load from file://. -->
+<html lang="ru"><head><meta charset="utf-8"><title>html-components: ES modules</title>
+<link rel="stylesheet" href="../dist/esm/form.css">
+<style>
+body { margin: 16px; font: 14px sans-serif; }
+#tree { height: 220px; margin-bottom: 16px; }
+</style></head>
+<body>
+<h1>Своя страница</h1>
+<div id="tree"></div>
+<div id="form"></div>
+<p id="log"></p>
+<script type="module">
+import { createTree, createForm, HtmlMarkup } from '../dist/esm/index.js';
+
+const log = (event) => { document.getElementById('log').textContent = JSON.stringify(event); };
+const tree = createTree(document.getElementById('tree'), {
+    columns: [{ name: 'name', title: 'Номенклатура', width: 240 }, { name: 'state', title: 'Состояние', type: 'markup', width: 300 },
+        { name: 'sum', title: 'Сумма', type: 'number', digits: 2, width: 120 }],
+    rows: [{ id: 'g1', expanded: true, cells: { name: 'Оргтехника', state: '<b>2 позиции</>', sum: 79500.5 }, children: [
+        { id: 'p1', cells: { name: 'Принтер', state: '<color good>Оплачен</>', sum: 42000 } },
+        { id: 'p2', cells: { name: 'Сканер', state: '<color bad>Просрочен</> ' + HtmlMarkup.escape('<A4>'), sum: 37500.5 } }] }],
+    onEvent: log
+});
+const form = createForm(document.getElementById('form'), {
+    items: [{ type: 'date', name: 'Дата', title: 'Дата', value: '2026-12-23' },
+        { type: 'button', name: 'Записать', title: 'Записать' }],
+    onEvent: log
+});
+window.demo = { tree, form };
+</script></body></html>

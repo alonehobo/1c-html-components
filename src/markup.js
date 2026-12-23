@@ -6,7 +6,7 @@
  * Markup: <b> <i> <u> <color #008000> <link id>, closed by </> (the last open
  * one) or by name. The colours good, bad and muted follow the theme. << and >> are literal brackets; anything that is not one of
  * these tags stays text, so "a < b" needs no escaping. */
-(function (root) {
+(function (lib) {
 'use strict';
 
 var TOKEN = /<<|>>|<(\/?)(b|i|u|color|link)(?:\s+([^<>]*))?>|<\/>/gi;
@@ -98,5 +98,5 @@ function append(parent, runs) {
     });
 }
 
-root.HtmlMarkup = { parse: parse, parseHtml: parseHtml, escape: escape, append: append };
+lib.HtmlMarkup = { parse: parse, parseHtml: parseHtml, escape: escape, append: append };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

@@ -1,0 +1,6 @@
+/* The page of an HTML document field: the component fills it. Not for a page that embeds the components. */
+html, body { margin: 0; height: 100%; overflow: hidden; }
+#ui-host { height: 100%; }
+#ui-outbox { display: none; }
+/* The frame is drawn by the HTML document field. */
+#ui-host > .tx-tree { border: 0; border-radius: 0; }

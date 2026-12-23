@@ -28,7 +28,7 @@ test('a number is read with spaces and a comma', () => {
 
 /* The WebKit of the 1C client ignores these without a word: only a look at the live form tells. */
 test('styles keep to what the 1C client knows', () => {
-    for (const name of ['tree.css', 'form.css']) {
+    for (const name of ['page.css', 'tree.css', 'form.css']) {
         const css = fs.readFileSync(new URL('../src/' + name, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
         assert.deepEqual(css.match(/display:\s*contents|[\s;{](?:gap|row-gap|column-gap|inset):|:(?:is|has|where|focus-visible)\b/g), null, name);
         assert.equal((css.match(/: sticky/g) || []).length, (css.match(/: -webkit-sticky; position: sticky/g) || []).length, name);

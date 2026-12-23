@@ -13,7 +13,7 @@
  * mark {value} - a row is marked, markAll {value} - all rows are, from the head;
  * expand - only for a row with hasChildren and no children yet, answered by
  * setChildren(id, rows). */
-(function (root) {
+(function (root, lib) {
 'use strict';
 
 var OVERSCAN = 5, MIN_WIDTH = 40, uid = 0;
@@ -292,7 +292,7 @@ P.row = function (index) {
 P.runs = function (node, column) {
     var value = node.cells[column.name];
     return node.runs[column.name] || (node.runs[column.name] = column.type === 'html'
-        ? root.HtmlMarkup.parseHtml(value) : root.HtmlMarkup.parse(value));
+        ? lib.HtmlMarkup.parseHtml(value) : lib.HtmlMarkup.parse(value));
 };
 
 P.fill = function (cell, node, column) {
@@ -308,7 +308,7 @@ P.fill = function (cell, node, column) {
     }
     var text = el('span', 'tx-text');
     if (column.type === 'markup' || column.type === 'html') {
-        root.HtmlMarkup.append(text, this.runs(node, column));
+        lib.HtmlMarkup.append(text, this.runs(node, column));
     } else if (column.type === 'number' && typeof value === 'number') text.textContent = value.toLocaleString('ru-RU', column.digits);
     else text.textContent = value == null ? '' : String(value);
     text.title = text.textContent;
@@ -463,5 +463,5 @@ P.destroy = function () {
     this.root.parentNode.removeChild(this.root);
 };
 
-root.HtmlTree = { create: function (host, options) { return new Tree(host, options); } };
-})(window);
+lib.HtmlTree = { create: function (host, options) { return new Tree(host, options); } };
+})(window, window);

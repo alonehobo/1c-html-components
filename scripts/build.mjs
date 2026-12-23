@@ -10,7 +10,7 @@ const read = (name) => fs.readFileSync(path.join(home, 'src', name), 'utf8');
 const page = `<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><title>HtmlUI</title>
 <style>
-${read('tree.css')}${read('form.css')}</style></head>
+${read('page.css')}${read('tree.css')}${read('form.css')}</style></head>
 <body><div id="ui-host"></div><div id="ui-outbox"></div>
 <script id="ui-options" type="application/json">%UI_OPTIONS%</script>
 ${['markup.js', 'tree.js', 'form.js', 'host-1c.js'].map((name) => `<script>\n${read(name)}</script>`).join('\n')}
@@ -24,3 +24,30 @@ const template = (name, text) => fs.writeFileSync(path.join(home, 'demo', 'src',
 template('Страница', page);
 template('ОписаниеФормы', fs.readFileSync(path.join(home, 'demo', 'form.json'), 'utf8'));
 console.log(`html-ui.html: ${Buffer.byteLength(page)} bytes`);
+
+/* ES modules from the same sources, for a page of one's own: each source gets
+ * its exports in a local object instead of window, and nothing is global. */
+const CALL = /\}\)\([^\n]*\);\s*$/;
+const module = (name, imports, lib, call, exports) => {
+    const source = read(name);
+    if (!CALL.test(source)) throw new Error(`${name}: the closing call of the wrapper is not found`);
+    return `/* Built from src/${name} by scripts/build.mjs. */\n${imports}const lib = ${lib};\n`
+        + source.replace(CALL, `})(${call});\n`) + exports;
+};
+const esm = path.join(home, 'dist', 'esm');
+fs.rmSync(esm, { recursive: true, force: true });
+fs.mkdirSync(esm, { recursive: true });
+const files = {
+    'markup.js': module('markup.js', '', '{}', 'lib',
+        'export const HtmlMarkup = lib.HtmlMarkup;\n'),
+    'tree.js': module('tree.js', "import { HtmlMarkup } from './markup.js';\n", '{ HtmlMarkup }', 'globalThis, lib',
+        'export const HtmlTree = lib.HtmlTree;\nexport function createTree(host, options) { return HtmlTree.create(host, options); }\n'),
+    'form.js': module('form.js', "import { HtmlMarkup } from './markup.js';\nimport { HtmlTree } from './tree.js';\n",
+        '{ HtmlMarkup, HtmlTree }', 'globalThis, lib',
+        'export const HtmlForm = lib.HtmlForm;\nexport function createForm(host, options) { return HtmlForm.create(host, options); }\n'),
+    'index.js': "export * from './markup.js';\nexport * from './tree.js';\nexport * from './form.js';\n",
+    'tree.css': read('tree.css'),
+    'form.css': read('tree.css') + read('form.css')
+};
+for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(esm, name), text.replace(/\r\n/g, '\n'));
+console.log(`esm: ${Object.keys(files).join(', ')}`);

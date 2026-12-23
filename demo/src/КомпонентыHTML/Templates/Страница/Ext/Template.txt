@@ -1,11 +1,14 @@
 ﻿<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><title>HtmlUI</title>
 <style>
-/* Sizes and colours are measured on screenshots of a form table showing a value
- * tree next to this one: Taxi on 8.3.27, the 8.5 interface on 8.5.4, 100 % scale. */
+/* The page of an HTML document field: the component fills it. Not for a page that embeds the components. */
 html, body { margin: 0; height: 100%; overflow: hidden; }
 #ui-host { height: 100%; }
 #ui-outbox { display: none; }
+/* The frame is drawn by the HTML document field. */
+#ui-host > .tx-tree { border: 0; border-radius: 0; }
+/* Sizes and colours are measured on screenshots of a form table showing a value
+ * tree next to this one: Taxi on 8.3.27, the 8.5 interface on 8.5.4, 100 % scale. */
 
 .tx-tree, .tx-form {
     --tx-row: 29px; --tx-head: 31px; --tx-font: 13px/1.2 Arial, "Liberation Sans", sans-serif; --tx-head-font: var(--tx-font);
@@ -38,8 +41,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; }
     --tx-g10: #404040; --tx-g30: #6e6e6e; --tx-g40: #828282; --tx-g60: #b0b0b0; --tx-g70: #c7c7c7; --tx-g90: #f2f2f2; --tx-strong: #7db9fa; --tx-deep: #9fccfc; --tx-over: #5eacff;
     --tx-current: #404040; --tx-cell: #999; --tx-link: #3395ff; --tx-mark: #f2f2f2; --tx-box: #999; --tx-check: #5aa6f9; --tx-tick: #37dc60; --tx-now: #ffe433;
 }
-/* In a page of its own the frame is drawn by the HTML document field. */
-#ui-host > .tx-tree { border: 0; border-radius: 0; }
 
 .tx-scroll { position: relative; height: 100%; overflow: auto; outline: none; }
 .tx-scroll::-webkit-scrollbar, .tx-form::-webkit-scrollbar { width: 12px; height: 12px; }
@@ -656,7 +657,7 @@ input.tf-check:disabled, .tf-box .tf-input:disabled, .tx-taxi .tf-flag input:dis
  * Markup: <b> <i> <u> <color #008000> <link id>, closed by </> (the last open
  * one) or by name. The colours good, bad and muted follow the theme. << and >> are literal brackets; anything that is not one of
  * these tags stays text, so "a < b" needs no escaping. */
-(function (root) {
+(function (lib) {
 'use strict';
 
 var TOKEN = /<<|>>|<(\/?)(b|i|u|color|link)(?:\s+([^<>]*))?>|<\/>/gi;
@@ -748,7 +749,7 @@ function append(parent, runs) {
     });
 }
 
-root.HtmlMarkup = { parse: parse, parseHtml: parseHtml, escape: escape, append: append };
+lib.HtmlMarkup = { parse: parse, parseHtml: parseHtml, escape: escape, append: append };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 </script>
 <script>
@@ -767,7 +768,7 @@ root.HtmlMarkup = { parse: parse, parseHtml: parseHtml, escape: escape, append: 
  * mark {value} - a row is marked, markAll {value} - all rows are, from the head;
  * expand - only for a row with hasChildren and no children yet, answered by
  * setChildren(id, rows). */
-(function (root) {
+(function (root, lib) {
 'use strict';
 
 var OVERSCAN = 5, MIN_WIDTH = 40, uid = 0;
@@ -1046,7 +1047,7 @@ P.row = function (index) {
 P.runs = function (node, column) {
     var value = node.cells[column.name];
     return node.runs[column.name] || (node.runs[column.name] = column.type === 'html'
-        ? root.HtmlMarkup.parseHtml(value) : root.HtmlMarkup.parse(value));
+        ? lib.HtmlMarkup.parseHtml(value) : lib.HtmlMarkup.parse(value));
 };
 
 P.fill = function (cell, node, column) {
@@ -1062,7 +1063,7 @@ P.fill = function (cell, node, column) {
     }
     var text = el('span', 'tx-text');
     if (column.type === 'markup' || column.type === 'html') {
-        root.HtmlMarkup.append(text, this.runs(node, column));
+        lib.HtmlMarkup.append(text, this.runs(node, column));
     } else if (column.type === 'number' && typeof value === 'number') text.textContent = value.toLocaleString('ru-RU', column.digits);
     else text.textContent = value == null ? '' : String(value);
     text.title = text.textContent;
@@ -1217,8 +1218,8 @@ P.destroy = function () {
     this.root.parentNode.removeChild(this.root);
 };
 
-root.HtmlTree = { create: function (host, options) { return new Tree(host, options); } };
-})(window);
+lib.HtmlTree = { create: function (host, options) { return new Tree(host, options); } };
+})(window, window);
 </script>
 <script>
 /* Elements of a 1C form: fields, buttons, flags, groups, pages, a table, a calendar.
@@ -1241,7 +1242,7 @@ root.HtmlTree = { create: function (host, options) { return new Tree(host, optio
  * Events: {type, name, id, value}; id is the name, for a table the id of its row.
  * change; click; choice and open (the buttons of a field); link {ref}; page; toggle.
  * set(name, {option: value}) changes an element without an event, get(name) is its value. */
-(function (root) {
+(function (root, lib) {
 'use strict';
 
 var uid = 0;
@@ -1907,7 +1908,7 @@ var MAKE = {
 
     label: function (form, item, id) {
         var text = el('span', 'tf-label');
-        root.HtmlMarkup.append(text, root.HtmlMarkup.parse(item.value));
+        lib.HtmlMarkup.append(text, lib.HtmlMarkup.parse(item.value));
         Array.prototype.forEach.call(text.querySelectorAll('.tx-link'), function (link) {
             link.tabIndex = 0;
             link.addEventListener('click', function () { form.fire('link', item, undefined, link.dataset.ref); });
@@ -2082,7 +2083,7 @@ var MAKE = {
         settings.flat = item.flat == null ? !(item.rows || []).some(function (r) { return r.hasChildren || (r.children && r.children.length); }) : item.flat;
         settings.onEvent = function (event) { event.name = item.name || ''; form.emit(event); };
         node.style.setProperty('--tf-rows', item.height || 5);
-        node.tree = root.HtmlTree.create(node, settings);
+        node.tree = lib.HtmlTree.create(node, settings);
         return node;
     }
 };
@@ -2100,11 +2101,11 @@ P.destroy = function () {
     this.root.parentNode.removeChild(this.root);
 };
 
-root.HtmlForm = {
+lib.HtmlForm = {
     create: function (host, options) { return new Form(host, options); },
     readDate: readDate, readNumber: readNumber, showDate: showDate
 };
-})(typeof window === 'undefined' ? globalThis : window);
+})(typeof window === 'undefined' ? globalThis : window, typeof window === 'undefined' ? globalThis : window);
 </script>
 <script>
 /* The page inside an HTML document field.

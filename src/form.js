@@ -18,7 +18,7 @@
  * Events: {type, name, id, value}; id is the name, for a table the id of its row.
  * change; click; choice and open (the buttons of a field); link {ref}; page; toggle.
  * set(name, {option: value}) changes an element without an event, get(name) is its value. */
-(function (root) {
+(function (root, lib) {
 'use strict';
 
 var uid = 0;
@@ -684,7 +684,7 @@ var MAKE = {
 
     label: function (form, item, id) {
         var text = el('span', 'tf-label');
-        root.HtmlMarkup.append(text, root.HtmlMarkup.parse(item.value));
+        lib.HtmlMarkup.append(text, lib.HtmlMarkup.parse(item.value));
         Array.prototype.forEach.call(text.querySelectorAll('.tx-link'), function (link) {
             link.tabIndex = 0;
             link.addEventListener('click', function () { form.fire('link', item, undefined, link.dataset.ref); });
@@ -859,7 +859,7 @@ var MAKE = {
         settings.flat = item.flat == null ? !(item.rows || []).some(function (r) { return r.hasChildren || (r.children && r.children.length); }) : item.flat;
         settings.onEvent = function (event) { event.name = item.name || ''; form.emit(event); };
         node.style.setProperty('--tf-rows', item.height || 5);
-        node.tree = root.HtmlTree.create(node, settings);
+        node.tree = lib.HtmlTree.create(node, settings);
         return node;
     }
 };
@@ -877,8 +877,8 @@ P.destroy = function () {
     this.root.parentNode.removeChild(this.root);
 };
 
-root.HtmlForm = {
+lib.HtmlForm = {
     create: function (host, options) { return new Form(host, options); },
     readDate: readDate, readNumber: readNumber, showDate: showDate
 };
-})(typeof window === 'undefined' ? globalThis : window);
+})(typeof window === 'undefined' ? globalThis : window, typeof window === 'undefined' ? globalThis : window);

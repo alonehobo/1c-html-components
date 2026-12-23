@@ -23,7 +23,7 @@
 Нужен только Node.js, `npm install` не нужен.
 
 ```
-npm run build   # dist/html-ui.html и макеты демо-обработки
+npm run build   # dist/html-ui.html, dist/esm/ и макеты демо-обработки
 npm test
 ```
 
@@ -70,6 +70,30 @@ npm test
 
 Тип колонки: `text`, `markup`, `html`, `number` (`digits` — знаков после запятой), `check`.
 Строка с `hasChildren: true` без `children` запрашивает подчинённые при раскрытии.
+
+## Своя страница: ES-модули
+
+Если страница своя, а 1С передаёт только данные, компоненты подключаются как ES-модули из `dist/esm/`:
+
+```
+npm install github:alonehobo/1c-html-components
+```
+
+```js
+import { createTree, createForm, HtmlMarkup } from '1c-html-components';
+import '1c-html-components/form.css';   // дерево и форма; только дерево — tree.css
+
+const tree = createTree(document.getElementById('root'), {
+    columns: [...], rows: [...],                 // параметры те же, что выше
+    onEvent: (event) => { /* {type, id, column, ...} — как в таблице «Обмен с 1С» */ }
+});
+tree.setRows(rows);
+```
+
+Отдельно: `1c-html-components/tree`, `/form`, `/markup`. Модули ничего не кладут в `window` и не трогают стили
+страницы вокруг. Обмен с 1С (`HtmlUI`, скрытые кнопки) остаётся за страницей: события приходят в `onEvent`.
+Поле HTML-документа не загружает модули по относительным путям, поэтому в 1С кладите страницу, собранную
+сборщиком (esbuild, Vite, Rollup) в один файл. Пример без сборщика — `demo/esm.html` (нужен HTTP-сервер).
 
 ## Форматная строка
 
