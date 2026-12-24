@@ -49,5 +49,7 @@ const files = {
     'tree.css': read('tree.css'),
     'form.css': read('tree.css') + read('form.css')
 };
+/* The types are written by hand; tests/types.test.mjs holds them against the sources. */
+for (const name of fs.readdirSync(path.join(home, 'types'))) files[name] = fs.readFileSync(path.join(home, 'types', name), 'utf8');
 for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(esm, name), text.replace(/\r\n/g, '\n'));
 console.log(`esm: ${Object.keys(files).join(', ')}`);

@@ -1,18 +1,37 @@
 {
   "name": "1c-html-components",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Web components in the Taxi and 8.5 look for an HTML document field of 1C: form items, tables and a tree with formatted strings in cells",
   "license": "MIT",
   "type": "module",
   "main": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
   "exports": {
-    ".": "./dist/esm/index.js",
-    "./markup": "./dist/esm/markup.js",
-    "./tree": "./dist/esm/tree.js",
-    "./form": "./dist/esm/form.js",
-    "./tree.css": "./dist/esm/tree.css",
-    "./form.css": "./dist/esm/form.css",
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "default": "./dist/esm/index.js"
+    },
+    "./markup": {
+      "types": "./dist/esm/markup.d.ts",
+      "default": "./dist/esm/markup.js"
+    },
+    "./tree": {
+      "types": "./dist/esm/tree.d.ts",
+      "default": "./dist/esm/tree.js"
+    },
+    "./form": {
+      "types": "./dist/esm/form.d.ts",
+      "default": "./dist/esm/form.js"
+    },
+    "./tree.css": {
+      "types": "./dist/esm/css.d.ts",
+      "default": "./dist/esm/tree.css"
+    },
+    "./form.css": {
+      "types": "./dist/esm/css.d.ts",
+      "default": "./dist/esm/form.css"
+    },
     "./html-ui.html": "./dist/html-ui.html"
   },
   "sideEffects": [

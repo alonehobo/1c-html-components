@@ -15,7 +15,7 @@ test('the modules export the components and leave no globals', async () => {
 });
 
 test('every path the package exports exists', () => {
-    for (const [name, file] of Object.entries(pkg.exports))
+    for (const [name, entry] of Object.entries(pkg.exports)) for (const file of Object.values(typeof entry === 'string' ? [entry] : entry))
         assert.ok(fs.existsSync(new URL('../' + file, import.meta.url)), name + ' -> ' + file);
 });
 

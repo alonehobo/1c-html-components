@@ -20,7 +20,7 @@
 
 ## Сборка
 
-Нужен только Node.js, `npm install` не нужен.
+Нужен только Node.js, `npm install` не нужен. Проверка типов в `npm test` идёт, если установлен `typescript`, иначе пропускается.
 
 ```
 npm run build   # dist/html-ui.html, dist/esm/ и макеты демо-обработки
@@ -59,7 +59,8 @@ npm test
 
 Виды: `input`, `password`, `text`, `select`, `number`, `date`, `calendar`, `label`, `check`, `switch`, `radio`,
 `tumbler`, `progress`, `slider`, `button`, `menu`, `buttons`, `bar`, `row`, `group`, `pages`, `table`.
-Все свойства — в `demo/form.json`. `disabled` и `readOnly` действуют у любого элемента, в том числе у таблицы и календаря.
+Все свойства — в `demo/form.json`. `disabled` действует у любого элемента, кроме групп, страниц и панелей (`group`, `pages`, `buttons`, `bar`, `row`); `readOnly` —
+у полей, флажков, таблицы и календаря.
 
 `dark` — `true`, `false` или `"auto"`: в веб-клиенте страница сама берёт тему системы. Тонкий клиент её странице не сообщает,
 поэтому тему выбирает форма: `ТемнаяТема()` и `СистемаТемная()` в модуле формы `ВсеЭлементы`.
@@ -92,6 +93,21 @@ tree.setRows(rows);
 
 Отдельно: `1c-html-components/tree`, `/form`, `/markup`. Модули ничего не кладут в `window` и не трогают стили
 страницы вокруг. Обмен с 1С (`HtmlUI`, скрытые кнопки) остаётся за страницей: события приходят в `onEvent`.
+Типы для TypeScript идут в пакете, отдельно ставить нечего (`moduleResolution` — `bundler`, `node16` или `nodenext`):
+
+```ts
+import { createForm, type FormEvent, type FormItem } from '1c-html-components';
+
+const items: FormItem[] = [{ type: 'date', name: 'Дата', title: 'Дата', value: '2026-12-18' }];
+const form = createForm(document.getElementById('root')!, {
+    items,
+    onEvent: (event: FormEvent) => { if (event.type === 'change') console.log(event.name, event.value); }
+});
+form.set('Дата', { readOnly: true });
+```
+
+Описания — в `types/`: `TreeColumn`, `TreeRow`, `TreeEvent`, `FormItem`, `FormEvent` и другие.
+
 Поле HTML-документа не загружает модули по относительным путям, поэтому в 1С кладите страницу, собранную
 сборщиком (esbuild, Vite, Rollup) в один файл. Пример без сборщика — `demo/esm.html` (нужен HTTP-сервер).
 
